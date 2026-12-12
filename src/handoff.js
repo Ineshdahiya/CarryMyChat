@@ -1,5 +1,5 @@
 /*
- * ChatBridge — the handoff text.
+ * CarryMyChat — the handoff text.
  *
  * Every function here is pure: no DOM, no chrome APIs, no globals except CH.
  * That keeps the exact words that get pasted in one place, and lets the text be

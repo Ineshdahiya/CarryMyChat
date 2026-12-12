@@ -1,5 +1,5 @@
 /*
- * ChatBridge — small ZIP writer and reader.
+ * CarryMyChat — small ZIP writer and reader.
  *
  * A handoff bundle is a ZIP, and this extension has no build step and no
  * dependencies, so the archive is written here. Only what the bundle needs is

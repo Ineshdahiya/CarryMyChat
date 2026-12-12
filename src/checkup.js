@@ -1,5 +1,5 @@
 /*
- * ChatBridge — "Test this handoff".
+ * CarryMyChat — "Test this handoff".
  *
  * Builds up to three short questions from a capture that is already in memory,
  * so the user can check whether the receiving AI understood the project before
@@ -104,7 +104,7 @@
       'more most much my no nor not now of off on once only or other our out over own same she ' +
       'should so some such than that the their them then there these they this those through to ' +
       'too under until up very was we were what when where which while who whom why will with ' +
-      'would you your yours multiple every either neither another ai chatbridge chat handoff conversation ' +
+      'would you your yours multiple every either neither another ai carrymychat chatbridge chat handoff conversation ' +
       'project user please want wants need needs thing things way well fine new still also already ' +
       'next first last then today successfully must note'
     ).split(/\s+/),

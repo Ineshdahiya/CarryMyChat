@@ -1,5 +1,5 @@
 /*
- * ChatBridge — local screenshot text (OCR).
+ * CarryMyChat — local screenshot text (OCR).
  *
  * The OCR engine runs in an offscreen extension page, never in the chat tab's
  * main thread. Tesseract.js, its worker, the WebAssembly core and the English

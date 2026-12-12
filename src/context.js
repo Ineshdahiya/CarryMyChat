@@ -1,5 +1,5 @@
 /*
- * ChatBridge — conversation understanding.
+ * CarryMyChat — conversation understanding.
  *
  * Reads a whole captured conversation and answers the questions a continuing
  * AI would ask: what is this about, what did the user want, what is decided,
@@ -381,7 +381,7 @@
     return shared / Math.max(a.size, b.length);
   }
 
-  /** The subject the user keeps naming, e.g. "ChatBridge". */
+  /** The subject the user keeps naming, e.g. "CarryMyChat". */
   function topicOf(substantive, entries) {
     const counts = new Map();
     for (const entry of entries) {
@@ -403,7 +403,7 @@
       'such than that the their them then there these they this those through too under until ' +
       'very was were what when where which while with would your you want wants thing things ' +
       'add added build fixed make make sure using use used user assistant extension conversation ' +
-      'chatbridge chat handoff project work works working next first last still already')
+      'carrymychat chatbridge chat handoff project work works working next first last still already')
       .split(/\s+/),
   );
 

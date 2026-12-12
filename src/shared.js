@@ -1,5 +1,5 @@
 /*
- * ChatBridge — shared helpers.
+ * CarryMyChat — shared helpers.
  *
  * Loaded by the manifest before the adapters and the content script, so every
  * file in this extension shares one namespace on globalThis.CH inside the

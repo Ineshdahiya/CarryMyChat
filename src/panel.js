@@ -1,5 +1,5 @@
 /*
- * ChatBridge — the handoff panel.
+ * CarryMyChat — the handoff panel.
  *
  * One job on the first screen: copy a handoff. The source chat, a compact
  * capture status and a single primary button are visible without scrolling;
@@ -144,7 +144,7 @@
 
     const root = node('section', 'ch-panel');
     root.setAttribute('role', 'dialog');
-    root.setAttribute('aria-label', 'ChatBridge');
+    root.setAttribute('aria-label', 'CarryMyChat');
     root.tabIndex = -1;
 
     /* ================================================================ *\
@@ -159,7 +159,7 @@
 
       const titles = node('div', 'ch-panel-titles');
       titles.append(
-        node('div', 'ch-panel-title', 'ChatBridge'),
+        node('div', 'ch-panel-title', 'CarryMyChat'),
         node('div', 'ch-panel-sub', 'Move this chat to another AI'),
       );
       const badge = node('span', 'ch-panel-badge', options.label || 'Chat');
@@ -873,7 +873,7 @@
     const captureText = node(
       'div',
       'ch-panel-capture-text',
-      'ChatBridge will read this conversation and prepare it to continue in another AI.',
+      'CarryMyChat will read this conversation and prepare it to continue in another AI.',
     );
     const startExportButton = button(
       'Start export',
@@ -1585,7 +1585,7 @@
         if (!parsed.turns.length) {
           status.dataset.state = 'error';
           status.textContent =
-            'No turns were found in that file. Use conversation.txt or conversation.md exported from ChatBridge.';
+            'No turns were found in that file. Use conversation.txt or conversation.md exported from CarryMyChat.';
           return;
         }
         const merged = CH.resume.mergeTranscript(messages, parsed);
@@ -3116,7 +3116,7 @@
       const backupButton = button('Back up', 'ch-panel-link');
       backupButton.addEventListener('click', () => {
         download(
-          'chat-handoff-projects.json',
+          'carrymychat-projects.json',
           CH.projects.backup(projectState.db),
           'application/json',
         );

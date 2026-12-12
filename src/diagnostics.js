@@ -1,5 +1,5 @@
 /*
- * ChatBridge — diagnostics report.
+ * CarryMyChat — diagnostics report.
  *
  * When a site has redesignated itself, a screenshot of a toast is not enough to
  * fix a selector. This module turns the state of the page into one short,
@@ -99,7 +99,7 @@
     const location = input.location || globalThis.location || {};
     const lines = [];
 
-    lines.push(`ChatBridge ${input.version || '?'} — diagnostics`);
+    lines.push(`CarryMyChat ${input.version || '?'} — diagnostics`);
     lines.push(`time:    ${input.now || new Date().toISOString()}`);
     lines.push(`url:     ${clip(location.href || '?')}`);
     lines.push(`title:   ${clip(root.title || '?')}`);

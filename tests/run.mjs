@@ -1,5 +1,5 @@
 /*
- * Regression tests for ChatBridge v0.14.0 "Test this handoff".
+ * Regression tests for CarryMyChat v0.14.0 "Test this handoff".
  *
  * Run: node tests/run.mjs
  */

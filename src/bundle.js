@@ -1,5 +1,5 @@
 /*
- * ChatBridge — assemble the portable handoff.
+ * CarryMyChat — assemble the portable handoff.
  *
  * Pure text and bytes in, the files of a ZIP out. Nothing here touches the DOM,
  * chrome.*, or the network, so the whole bundle format is unit-testable in Node.
@@ -568,7 +568,7 @@
     const messages = input.messages || [];
     const blocks = transcriptBlocks(messages, input);
     return [
-      `ChatBridge — full transcript: ${input.title || 'Conversation'}`,
+      `CarryMyChat — full transcript: ${input.title || 'Conversation'}`,
       `Source: ${input.label || input.site || 'unknown'}${input.url ? ` — ${input.url}` : ''}`,
       `Captured: ${input.capturedAt || stamp(new Date())} · ${messages.length} turns`,
       '',
@@ -610,7 +610,7 @@
 
     const total = groups.length;
     return groups.map((group, index) => {
-      const lines = [`ChatBridge — transcript part ${index + 1} of ${total}`, ''];
+      const lines = [`CarryMyChat — transcript part ${index + 1} of ${total}`, ''];
       if (total > 1) {
         lines.push(
           index === 0

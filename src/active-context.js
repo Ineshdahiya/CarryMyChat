@@ -1,5 +1,5 @@
 /*
- * ChatBridge — the one active conversation context.
+ * CarryMyChat — the one active conversation context.
  *
  * v0.16.0 gave every screen its own reading of the page. A preview could keep
  * an old task after the tab moved to another conversation, and a slow async
@@ -74,7 +74,7 @@
       try {
         listener(snapshot ? { ...snapshot } : null, reason);
       } catch (error) {
-        console.warn('[ChatBridge] Context listener failed.', error);
+        console.warn('[CarryMyChat] Context listener failed.', error);
       }
     }
   }

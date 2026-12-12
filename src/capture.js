@@ -1,5 +1,5 @@
 /*
- * ChatBridge — capture the whole conversation.
+ * CarryMyChat — capture the whole conversation.
  *
  * Long chats (ChatGPT project threads especially) do not keep every turn in the
  * page. The site mounts the turns near the viewport and unmounts the rest, then

@@ -88,9 +88,9 @@ test('navigating away invalidates the context', () => {
 
 test('a selected project is labelled and does not change the conversation', () => {
   const context = CH.active.begin({ platform: 'chatgpt', url: 'https://chatgpt.com/c/abc' });
-  CH.active.selectProject({ id: 'p1', name: 'ChatBridge' });
+  CH.active.selectProject({ id: 'p1', name: 'CarryMyChat' });
   const current = CH.active.current();
-  assert.equal(current.project.name, 'ChatBridge');
+  assert.equal(current.project.name, 'CarryMyChat');
   assert.equal(current.conversationId, context.conversationId);
   assert.equal(current.captureId, context.captureId);
 });

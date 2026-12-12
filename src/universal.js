@@ -1,5 +1,5 @@
 /*
- * ChatBridge — Universal Handoff.
+ * CarryMyChat — Universal Handoff.
  *
  * One handoff that does not depend on the receiving platform. Everything here
  * is pure: strings in, strings and plain objects out. No DOM, no chrome.*, no
@@ -23,7 +23,7 @@
 
   const CH = (globalThis.CH = globalThis.CH || {});
 
-  const VERSION = '0.13.0';
+  const VERSION = '0.16.1';
   const FORMAT = 'chat-handoff';
   // 1.1 adds the capture evidence fields (reachedStart, imported, counts) and
   // the optional `resume` block a saved project carries.
@@ -476,7 +476,7 @@
     return {
       format: FORMAT,
       schemaVersion: SCHEMA_VERSION,
-      generator: { name: 'ChatBridge', version: VERSION },
+      generator: { name: 'CarryMyChat', version: VERSION },
       generatedAt: text(settings.capturedAt || '') || new Date().toISOString(),
       title: text(settings.title || (project && project.name) || sources[0].chat || 'Conversation'),
       label: text(settings.label || settings.site || sources[0].site || ''),
@@ -618,7 +618,7 @@
 
   function partHeader(index, total, limit, taskText) {
     if (total <= 1) return '';
-    const lines = [`ChatBridge — part ${index + 1} of ${total}`, ''];
+    const lines = [`CarryMyChat — part ${index + 1} of ${total}`, ''];
     if (index === 0) {
       lines.push(
         `This handoff is ${total} messages because of a ${limit}-character limit. ` +
@@ -994,7 +994,7 @@
       blocks.flatMap((block) => splitBlock(block, bodyBudget)),
       bodyBudget,
       (index, total) => {
-        const lines = [`ChatBridge — full transcript, part ${index + 1} of ${total}`, ''];
+        const lines = [`CarryMyChat — full transcript, part ${index + 1} of ${total}`, ''];
         if (total > 1 && index === 0) {
           lines.push(
             `${total} parts. Read them in order; part 1 states the active task. Turn ids [T1…] are the same in every part and in handoff.json.`,
@@ -1238,7 +1238,7 @@
     return {
       $schema: 'http://json-schema.org/draft-07/schema#',
       $id: `https://chat-handoff.local/schema/handoff-${SCHEMA_VERSION}.json`,
-      title: 'ChatBridge universal handoff',
+      title: 'CarryMyChat universal handoff',
       description:
         'One conversation (or a saved project) prepared for a receiving AI. Stable field names; ' +
         'unknown fields must be ignored so a newer writer stays readable.',
@@ -1462,7 +1462,7 @@
     return {
       format: FORMAT,
       schemaVersion: SCHEMA_VERSION,
-      generator: { name: 'ChatBridge', version: VERSION },
+      generator: { name: 'CarryMyChat', version: VERSION },
       generatedAt: '2026-12-08T10:00:00.000Z',
       activeTask: {
         text: 'Make the clipper import a CSV of URLs and keep the output folder flat.',

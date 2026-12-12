@@ -1,7 +1,7 @@
 /*
  * Regression tests for the v0.15.0 conversation model.
  *
- * The case that started this version: a chat about improving ChatBridge that
+ * The case that started this version: a chat about improving CarryMyChat that
  * contains an example React build failure from another project. The failure is
  * an example, so it must never be handed over as the active problem.
  *
@@ -34,20 +34,20 @@ function test(name, run) {
   }
 }
 
-/** The Gemini test: the active project is ChatBridge, React is an example. */
+/** The Gemini test: the active project is CarryMyChat, React is an example. */
 const gemini = [
-  { index: 0, role: 'user', text: 'I want to improve the ChatBridge Chrome extension. It moves a chat to another AI.' },
+  { index: 0, role: 'user', text: 'I want to improve the CarryMyChat Chrome extension. It moves a chat to another AI.' },
   { index: 1, role: 'assistant', text: 'The panel now has a preview and a readiness check.' },
-  { index: 2, role: 'user', text: 'For example, if the conversation is about developing ChatBridge and contains an example involving a React build failure from another project, treat that React failure as an example.' },
+  { index: 2, role: 'user', text: 'For example, if the conversation is about developing CarryMyChat and contains an example involving a React build failure from another project, treat that React failure as an example.' },
   { index: 3, role: 'assistant', text: 'The React build fails with "Module not found: Cannot resolve ./installer".' },
   { index: 4, role: 'user', text: 'We must keep the Start export confirmation. The export button must stay hidden on an access page.' },
   { index: 5, role: 'assistant', text: 'The dark theme now covers the test card.' },
 ];
 
-const model = CH.context.analyze(gemini, { title: 'ChatBridge v0.15.0' });
+const model = CH.context.analyze(gemini, { title: 'CarryMyChat v0.15.0' });
 
 test('the objective is the active project, not the example', () => {
-  assert.match(model.objective.text, /ChatBridge/);
+  assert.match(model.objective.text, /CarryMyChat/);
   assert.doesNotMatch(model.objective.text, /React/);
 });
 
@@ -58,11 +58,11 @@ test('an example React failure never becomes the active blocker', () => {
 
 test('a real failure with no proof is still active', () => {
   const chat = [
-    { index: 0, role: 'user', text: 'I want to add a preview card to ChatBridge.' },
+    { index: 0, role: 'user', text: 'I want to add a preview card to CarryMyChat.' },
     { index: 1, role: 'user', text: 'The panel build fails with a missing import in panel.js.' },
     { index: 2, role: 'assistant', text: 'Please paste the full error text.' },
   ];
-  const local = CH.context.analyze(chat, { title: 'ChatBridge' });
+  const local = CH.context.analyze(chat, { title: 'CarryMyChat' });
   assert.equal(local.activeBlockers.length, 1, JSON.stringify(local.activeBlockers));
   assert.match(local.activeBlockers[0].text, /panel build fails/);
 });
@@ -73,7 +73,7 @@ test('a proven fix closes the problem', () => {
     { index: 1, role: 'assistant', text: 'I fixed the import in panel.js.' },
     { index: 2, role: 'user', text: 'The rebuild passed with no errors, so it works now.' },
   ];
-  const local = CH.context.analyze(chat, { title: 'ChatBridge' });
+  const local = CH.context.analyze(chat, { title: 'CarryMyChat' });
   assert.equal(local.activeBlockers.length, 0);
   assert.ok(local.resolved.length >= 1);
 });
@@ -126,10 +126,10 @@ test('readiness is red when an attachment is missing', () => {
 
 test('readiness is green for a complete capture with no problem', () => {
   const chat = [
-    { index: 0, role: 'user', text: 'I want to improve ChatBridge. We must keep the confirm step.' },
+    { index: 0, role: 'user', text: 'I want to improve CarryMyChat. We must keep the confirm step.' },
     { index: 1, role: 'assistant', text: 'The rebuild passed and all tests passed.' },
   ];
-  const local = CH.context.analyze(chat, { title: 'ChatBridge' });
+  const local = CH.context.analyze(chat, { title: 'CarryMyChat' });
   const ready = CH.context.readiness(local, { capture: { reachedStart: true }, messages: chat, files: {} });
   assert.equal(ready.state, 'green', JSON.stringify(ready.checks));
 });
@@ -138,7 +138,7 @@ test('the built handoff keeps the example out of the current problem', () => {
   const built = CH.bundle.build({
     messages: gemini,
     history: gemini,
-    title: 'ChatBridge v0.15.0',
+    title: 'CarryMyChat v0.15.0',
     label: 'Gemini',
     site: 'gemini',
     capturedAt: '2026-12-11 10:00',

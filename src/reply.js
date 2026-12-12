@@ -1,5 +1,5 @@
 /*
- * ChatBridge — compare a received AI reply with the original handoff.
+ * CarryMyChat — compare a received AI reply with the original handoff.
  *
  * The reply can be typed text or text read from screenshots. This module is
  * deterministic and local: it compares content words, not meaning. It says
@@ -58,7 +58,7 @@
       'more most much my no nor not now of off on once only or other our out over own same she ' +
       'should so some such than that the their them then there these they this those through to ' +
       'too under until up very was we were what when where which while who whom why will with ' +
-      'would you your yours ai chatbridge chat handoff conversation project user please want wants need ' +
+      'would you your yours ai carrymychat chatbridge chat handoff conversation project user please want wants need ' +
       'needs thing things way well fine new still also already next first last then today')
       .split(/\s+/),
   );

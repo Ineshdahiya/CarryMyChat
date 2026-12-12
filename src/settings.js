@@ -1,5 +1,5 @@
 /*
- * ChatBridge — settings.
+ * CarryMyChat — settings.
  *
  * One object in chrome.storage.local, shared by the content script and the
  * options page. The API key never leaves this browser except as the
@@ -63,7 +63,7 @@
       const stored = await chrome.storage.local.get(STORAGE_KEY);
       return normalise(stored && stored[STORAGE_KEY]);
     } catch (error) {
-      console.warn('[ChatBridge] Settings could not be read; using defaults.', error);
+      console.warn('[CarryMyChat] Settings could not be read; using defaults.', error);
       return normalise(null);
     }
   }

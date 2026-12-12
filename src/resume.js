@@ -1,5 +1,5 @@
 /*
- * ChatBridge — Resume project.
+ * CarryMyChat — Resume project.
  *
  * A Universal Handoff moves one chat. Resuming a project has to answer a
  * different question: "where exactly did the work stop, and what does the next
@@ -23,7 +23,7 @@
 
   const CH = (globalThis.CH = globalThis.CH || {});
 
-  const VERSION = '0.13.0';
+  const VERSION = '0.16.1';
   const FORMAT = 'chat-handoff.resume';
   const SCHEMA_VERSION = '1.1';
 
@@ -1099,7 +1099,7 @@
     return {
       format: FORMAT,
       schemaVersion: SCHEMA_VERSION,
-      generator: { name: 'ChatBridge', version: VERSION },
+      generator: { name: 'CarryMyChat', version: VERSION },
       generatedAt: new Date().toISOString(),
       title: text(settings.title || project.name || sources[0].chat || 'Project'),
       task,
@@ -1674,7 +1674,7 @@
     const model = checkpoint(input);
     const { chunks } = brief(input);
     const lines = [`# Resume checkpoint — ${model.title}`, ''];
-    lines.push(`Generated ${model.generatedAt} · ChatBridge ${VERSION}`, '');
+    lines.push(`Generated ${model.generatedAt} · CarryMyChat ${VERSION}`, '');
     lines.push('## Task', '', model.task.text || '_none captured_', '');
     if (model.superseded.length) {
       lines.push('Not the task (older requests):', '');

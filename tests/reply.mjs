@@ -41,7 +41,7 @@ const chat = [
   {
     index: 0,
     role: 'user',
-    text: 'I want to improve ChatBridge, the Chrome extension that moves a chat to another AI.',
+    text: 'I want to improve CarryMyChat, the Chrome extension that moves a chat to another AI.',
   },
   {
     index: 1,
@@ -59,7 +59,7 @@ const chat = [
     text: 'You must keep the Start export confirmation and never upload the transcript.',
   },
 ];
-const model = CH.context.analyze(chat, { title: 'ChatBridge v0.16.0' });
+const model = CH.context.analyze(chat, { title: 'CarryMyChat v0.16.0' });
 const all = CH.reply.items({ model });
 
 test('the ten areas produce items with evidence', () => {

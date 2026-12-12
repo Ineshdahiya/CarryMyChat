@@ -1,5 +1,5 @@
 /*
- * ChatBridge — download the files a conversation links to.
+ * CarryMyChat — download the files a conversation links to.
  *
  * The transcript can only name a file. To continue a project elsewhere, the
  * bytes have to travel too, so each link is fetched with the user's own session

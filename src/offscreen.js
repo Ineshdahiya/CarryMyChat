@@ -1,5 +1,5 @@
 /*
- * ChatBridge — offscreen OCR worker host.
+ * CarryMyChat — offscreen OCR worker host.
  *
  * The content script cannot start a WebAssembly worker inside the chat page,
  * so background.js opens this hidden extension page. Everything here is local:
@@ -44,7 +44,7 @@
       workerBlobURL: false,
       cacheMethod: 'none',
       logger: (message) => progressFor(activeJob, message),
-      errorHandler: (error) => console.warn('[ChatBridge] OCR worker:', error),
+      errorHandler: (error) => console.warn('[CarryMyChat] OCR worker:', error),
     }).catch((error) => {
       workerPromise = null;
       throw error;

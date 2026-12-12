@@ -1,5 +1,5 @@
 /*
- * ChatBridge — "Add the AI's reply" and its analysis results.
+ * CarryMyChat — "Add the AI's reply" and its analysis results.
  *
  * This is the optional second half of "Test this handoff": the user pastes a
  * reply or drops screenshots, the screenshots are read locally, and the text is

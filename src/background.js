@@ -1,5 +1,5 @@
 /*
- * ChatBridge — background worker.
+ * CarryMyChat — background worker.
  *
  * The content script cannot call the API itself (the page's origin would be
  * the caller), so it sends the too-long part of the conversation here. This is

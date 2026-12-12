@@ -1,5 +1,5 @@
 /*
- * ChatBridge — content script.
+ * CarryMyChat — content script.
  *
  * Inject a small floating button into a shadow root (so site CSS cannot touch
  * it). What it does depends on the site:
@@ -137,7 +137,7 @@
 
   // Handy when checking whether the content script ran on a page at all.
   console.info(
-    `[ChatBridge] ready on ${adapter.label}. The "${buttonLabel}" button is at the bottom right of the page.`,
+    `[CarryMyChat] ready on ${adapter.label}. The "${buttonLabel}" button is at the bottom right of the page.`,
   );
 
   async function loadStyles() {
@@ -148,7 +148,7 @@
       style.textContent = await response.text();
     } catch (error) {
       console.warn(
-        '[ChatBridge] Stylesheet could not be loaded; using the built-in look.',
+        '[CarryMyChat] Stylesheet could not be loaded; using the built-in look.',
         error,
       );
       applyFallbackStyles();
@@ -1753,7 +1753,7 @@
         (error && error.message
           ? error.message
           : 'Something went wrong while reading this conversation.');
-      console.warn('[ChatBridge]', error);
+      console.warn('[CarryMyChat]', error);
       if (panel) {
         panel.showCaptureError(message);
       } else {

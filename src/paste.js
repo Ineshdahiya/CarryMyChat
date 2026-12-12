@@ -1,5 +1,5 @@
 /*
- * ChatBridge — saving a handoff and pasting it into another AI chat.
+ * CarryMyChat — saving a handoff and pasting it into another AI chat.
  *
  * Two halves:
  *   1. A handoff is copied to the clipboard AND saved in chrome.storage.local,
@@ -71,7 +71,7 @@
       });
       return true;
     } catch (error) {
-      console.warn('[ChatBridge] Could not save the handoff for pasting.', error);
+      console.warn('[CarryMyChat] Could not save the handoff for pasting.', error);
       return false;
     }
   }
@@ -91,7 +91,7 @@
       const record = data[STORAGE_KEY];
       return record && typeof record.text === 'string' && record.text ? record : null;
     } catch (error) {
-      console.warn('[ChatBridge] Could not read the saved handoff.', error);
+      console.warn('[CarryMyChat] Could not read the saved handoff.', error);
       return null;
     }
   }

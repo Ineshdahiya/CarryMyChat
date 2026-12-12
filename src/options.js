@@ -1,5 +1,5 @@
 /*
- * ChatBridge — options page.
+ * CarryMyChat — options page.
  *
  * Saves the summary settings, asks for host access to a custom API address,
  * and can send one tiny request to check that the key works.

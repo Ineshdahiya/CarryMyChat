@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "ChatBridge",
-  "version": "0.16.0",
+  "name": "CarryMyChat",
+  "version": "0.16.1",
   "minimum_chrome_version": "109",
   "description": "Copy a chat into another AI in two clicks, or resume a saved project at its last unfinished task with the conversation and the real files.",
   "icons": {
@@ -11,7 +11,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "ChatBridge — settings",
+    "default_title": "CarryMyChat — settings",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

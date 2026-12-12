@@ -1,4 +1,4 @@
-/* ChatBridge — styles for the injected UI.
+/* CarryMyChat — styles for the injected UI.
    These rules live inside a shadow root, so they cannot leak into the host
    page and the host page's CSS cannot leak in. */
 

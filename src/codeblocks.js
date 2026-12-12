@@ -1,5 +1,5 @@
 /*
- * ChatBridge — pull code out of a transcript.
+ * CarryMyChat — pull code out of a transcript.
  *
  * Every fenced block in a conversation is already in the transcript text. Some
  * of them are whole files, some are patches, and most are just fragments. The

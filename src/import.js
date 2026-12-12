@@ -1,5 +1,5 @@
 /*
- * ChatBridge — reading ChatGPT's own data export.
+ * CarryMyChat — reading ChatGPT's own data export.
  *
  * ChatGPT → Settings → Data controls → Export sends a zip whose
  * conversations.json is a list of conversations shaped like:

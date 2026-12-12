@@ -1,5 +1,5 @@
 /*
- * ChatBridge — optional snapshot of the project folder.
+ * CarryMyChat — optional snapshot of the project folder.
  *
  * Only a folder the user picks is read, and only when they press the button.
  * The snapshot is scanned for the things nobody wants in a ZIP that is about to

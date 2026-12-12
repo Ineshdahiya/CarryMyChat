@@ -1,5 +1,5 @@
 /*
- * ChatBridge — local projects.
+ * CarryMyChat — local projects.
  *
  * A project is a folder-less container that ties together chats saved from
  * different AIs: a timeline of captures, one pinned task, and the files that
@@ -650,7 +650,7 @@
    * ------------------------------------------------------------------ */
 
   function backup(db) {
-    return JSON.stringify({ app: 'ChatBridge', kind: 'projects', ...normalize(db) }, null, 2);
+    return JSON.stringify({ app: 'CarryMyChat', kind: 'projects', ...normalize(db) }, null, 2);
   }
 
   function importJson(text) {
@@ -661,7 +661,7 @@
       return { ok: false, error: 'That file is not valid JSON.' };
     }
     if (!parsed || !Array.isArray(parsed.projects)) {
-      return { ok: false, error: 'That file does not contain ChatBridge projects.' };
+      return { ok: false, error: 'That file does not contain CarryMyChat projects.' };
     }
     return { ok: true, db: normalize(parsed) };
   }
