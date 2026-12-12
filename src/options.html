@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ChatBridge — settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      max-width: 640px;
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e2e8f0; background: #0b1120; }
+      .card { background: #111827 !important; border-color: #1f2937 !important; }
+      input, select { background: #0b1120 !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+      .muted { color: #94a3b8 !important; }
+      .hint { background: #0b1120 !important; border-color: #1f2937 !important; }
+      textarea { background: #0b1120 !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+      button { background: #1f2937 !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+      button:hover { background: #273449 !important; }
+      button[type="submit"] { background: #14b8a6 !important; border-color: #14b8a6 !important; color: #04211f !important; }
+      .steps li::before { background: rgba(20, 184, 166, 0.18) !important; color: #5eead4 !important; }
+      .steps .note, .steps a { color: #94a3b8 !important; }
+      .steps code { background: #1f2937 !important; color: #e2e8f0 !important; }
+      input[type="file"]::file-selector-button { background: #1f2937 !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+      .chips a { border-color: #334155 !important; color: #5eead4 !important; }
+      .chips a:hover { background: #1f2937 !important; }
+      .version { color: #64748b !important; }
+    }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .brand img { display: block; border-radius: 11px; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22); }
+    p { margin: 0 0 12px; }
+    .muted { color: #64748b; font-size: 13px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 14px; color: #64748b; }
+    label { display: block; font-weight: 600; font-size: 13px; margin: 14px 0 6px; }
+    label:first-of-type { margin-top: 0; }
+    input[type="password"], input[type="text"], select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    input[type="file"] { font-size: 13px; }
+    input[type="file"]::file-selector-button {
+      margin-right: 10px;
+      padding: 5px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #f8fafc;
+      color: #0f172a;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+    .row button { margin-top: 0; }
+    button {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button[type="submit"] { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    button[type="submit"]:hover { background: #115e56; }
+    button:disabled { opacity: 0.6; cursor: progress; }
+
+    /* How it works */
+    .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 16px 36px;
+      font-size: 14px;
+    }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: -1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 24px;
+      text-align: center;
+    }
+    .steps .note { display: block; margin-top: 3px; color: #64748b; font-size: 13px; }
+    .steps code { background: #f1f5f9; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0 36px; }
+    .chips a {
+      padding: 6px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      color: #0f766e;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .chips a:hover { background: #f0fdfa; }
+    .version { margin-top: 28px; font-size: 12px; text-align: center; }
+    .hint {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #f1f5f9;
+      font-size: 13px;
+    }
+    #status, #adv-status { min-height: 22px; font-size: 13px; margin-top: 12px; }
+    #status[data-kind="error"], #adv-status[data-kind="error"] { color: #b91c1c; }
+    #status[data-kind="ok"], #adv-status[data-kind="ok"] { color: #15803d; }
+    @media (prefers-color-scheme: dark) {
+      #status[data-kind="error"], #adv-status[data-kind="error"] { color: #fca5a5 !important; }
+      #status[data-kind="ok"], #adv-status[data-kind="ok"] { color: #6ee7b7 !important; }
+    }
+    fieldset { border: 0; margin: 0; padding: 0; }
+    .choice { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 12px; font-weight: 400; }
+    .choice input { margin-top: 3px; }
+    .choice strong { display: block; font-size: 14px; }
+    .choice span { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <img src="../icons/icon48.png" alt="" width="44" height="44">
+    <div>
+      <h1>ChatBridge</h1>
+      <p class="muted" style="margin:0">Settings are stored only in this browser profile.</p>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <strong>Open a chat</strong> on ChatGPT, Claude or Gemini.
+        <span class="note">The extension only activates on those sites.</span>
+      </li>
+      <li>
+        <strong>Click “Export for handoff”</strong> in the bottom-right corner.
+        <span class="note">It loads the whole conversation, then opens the panel with the chat
+          title and a capture status such as “24 messages · 12 AI replies”.</span>
+      </li>
+      <li>
+        <strong>Click “Copy handoff”.</strong>
+        <span class="note">One self-contained message: the brief, the latest turns and what to
+          attach separately. Paste it into any AI chat — no ZIP and no setup.</span>
+      </li>
+      <li>
+        <strong>Keep chats together with “Save to project”.</strong>
+        <span class="note">A project holds chats from several AIs, one pinned task and the files
+          that matter. “Copy project handoff” resumes the whole project; “Copy what changed”
+          sends only the update to a chat that already has the earlier brief.</span>
+      </li>
+      <li>
+        <strong>Need more? Open “Export options” or “Review messages”.</strong>
+        <span class="note">The complete ZIP, HANDOFF.md and .txt, the full transcript, linked
+          files, Markdown/JSON/plain text, turn filters, selection and diagnostics live there.</span>
+      </li>
+      <li>
+        <strong>In the other chat you can also click “Paste handoff”.</strong>
+        <span class="note">Sites that can't be typed into fall back to your clipboard and a download link.</span>
+      </li>
+    </ol>
+    <div class="chips">
+      <a href="https://chatgpt.com" target="_blank" rel="noreferrer">ChatGPT ↗</a>
+      <a href="https://claude.ai/new" target="_blank" rel="noreferrer">Claude ↗</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noreferrer">Gemini ↗</a>
+    </div>
+  </section>
+
+  <form id="form" class="card">
+    <h2>Long conversations</h2>
+
+    <fieldset>
+      <label class="choice">
+        <input type="radio" name="method" value="prompt">
+        <span>
+          <strong>Summary prompt, no API key</strong>
+          <span>Paste a prompt that asks the next AI to work from the downloaded transcript, plus the last messages word for word.</span>
+        </span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="method" value="api">
+        <span>
+          <strong>Summarize here with an API key</strong>
+          <span>The earlier messages are summarized before copying, so the paste fits without a file. Falls back to the prompt style if the request fails.</span>
+        </span>
+      </label>
+    </fieldset>
+
+    <div id="api-fields">
+      <label for="apiKey">API key</label>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+      <p class="muted" style="margin:6px 0 0">Only sent to the API address below, and only when you click Export.</p>
+
+      <label for="model">Model</label>
+      <input id="model" type="text" autocomplete="off" spellcheck="false">
+
+      <label for="baseUrl">API base URL</label>
+      <input id="baseUrl" type="text" autocomplete="off" spellcheck="false">
+      <p class="muted" style="margin:6px 0 0">Any OpenAI-compatible endpoint, e.g. <code>https://api.openai.com/v1</code>.</p>
+    </div>
+
+    <div class="row">
+      <button type="submit">Save</button>
+      <button type="button" id="test">Test key</button>
+      <button type="button" id="clear">Clear key</button>
+    </div>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <section class="card">
+    <h2>Advanced analysis (optional)</h2>
+    <p class="muted" style="margin-top:0">
+      Local OCR and the rule-based comparison work with no key and no network.
+      This optional mode asks a model you run or pay for to compare a reply with
+      the handoff when the words are too different for the local rules.
+    </p>
+
+    <label class="choice">
+      <input type="checkbox" id="advEnabled">
+      <span>
+        <strong>Turn on advanced analysis</strong>
+        <span>Off by default. A reply is only sent when you tick the box next to “Analyze reply”.</span>
+      </span>
+    </label>
+
+    <div id="adv-fields">
+      <label for="advBaseUrl">Inference endpoint base URL</label>
+      <input id="advBaseUrl" type="text" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:11434/v1">
+      <p class="muted" style="margin:6px 0 0">
+        An OpenAI-compatible address. A local server such as Ollama or LM Studio
+        usually uses <code>http://127.0.0.1:11434/v1</code>.
+      </p>
+
+      <label for="advModel">Model name</label>
+      <input id="advModel" type="text" autocomplete="off" spellcheck="false" placeholder="llama3.2-vision">
+
+      <label for="advApiKey">API key (optional)</label>
+      <input id="advApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Leave empty for a local model">
+
+      <label class="choice" style="margin-top:14px">
+        <input type="checkbox" id="advVision">
+        <span>
+          <strong>Send screenshots to a vision model</strong>
+          <span>Only for the model you chose above. Leave this off to send text only.</span>
+        </span>
+      </label>
+
+      <div class="hint">
+        Privacy: when advanced analysis runs, the handoff facts and your reply text
+        (and the screenshots only if you turned that on) go to the address above.
+        Nothing is sent while you use the default mode. Leave this page and the
+        feature stays off until you turn it on again.
+      </div>
+
+      <label class="choice" style="margin-top:14px">
+        <input type="checkbox" id="advConsent">
+        <span>
+          <strong>I understand and agree</strong>
+          <span>Required before any reply leaves this browser.</span>
+        </span>
+      </label>
+
+      <div class="row">
+        <button type="button" id="advSave">Save advanced settings</button>
+        <button type="button" id="advTest">Test endpoint</button>
+        <button type="button" id="advOff">Turn off</button>
+      </div>
+
+      <div id="adv-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Import a ChatGPT export</h2>
+    <p class="muted" style="margin-top:0">
+      In ChatGPT open Settings → Data controls → Export data, unzip the download, and
+      choose <code>conversations.json</code>. It is read here and never uploaded.
+    </p>
+
+    <label for="exportFile">conversations.json</label>
+    <input id="exportFile" type="file" accept=".json,application/json">
+
+    <div id="import-picker" hidden>
+      <label for="convSelect">Conversation</label>
+      <select id="convSelect"></select>
+
+      <label for="preview">Handoff preview</label>
+      <textarea id="preview" readonly spellcheck="false"></textarea>
+
+      <div class="row">
+        <button type="button" id="importCopy">Copy</button>
+        <button type="button" id="importMd">Download .md</button>
+        <button type="button" id="importJson">Download .json</button>
+      </div>
+    </div>
+
+    <div id="import-status" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="muted">
+    This extension asks for access to the API host you choose when you save it.
+    Nothing else leaves the page: the transcript is copied and downloaded locally.
+  </p>
+
+  <p class="muted version">ChatBridge v0.16.0 · no account, no analytics, no server</p>
+
+  <script src="shared.js"></script>
+  <script src="handoff.js"></script>
+  <script src="import.js"></script>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

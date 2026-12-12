@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- ChatBridge — 3D app mark: glossy teal tile, two stacked speech
+       bubbles, and an arrow carrying the conversation across. -->
+  <defs>
+    <linearGradient id="tile" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#3ee0cc"/>
+      <stop offset="0.42" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0a5450"/>
+    </linearGradient>
+    <linearGradient id="tileEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0.2" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bubbleFront" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cdeee8"/>
+    </linearGradient>
+    <linearGradient id="bubbleBack" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#0e8a80"/>
+      <stop offset="1" stop-color="#075652"/>
+    </linearGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.2" flood-color="#032b29" flood-opacity="0.45"/>
+    </filter>
+    <filter id="groundShadow" x="-50%" y="-200%" width="200%" height="400%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- ground shadow + extruded base give the tile its 3D lift -->
+  <ellipse cx="64" cy="118" rx="44" ry="6" fill="#032b29" opacity="0.45" filter="url(#groundShadow)"/>
+  <rect x="7" y="11" width="114" height="112" rx="26" fill="#053d3a"/>
+  <rect x="7" y="15" width="114" height="110" rx="26" fill="#064945"/>
+
+  <!-- tile face -->
+  <rect x="7" y="5" width="114" height="112" rx="26" fill="url(#tile)"/>
+  <rect x="7" y="5" width="114" height="112" rx="26" fill="none" stroke="url(#tileEdge)" stroke-width="1.6"/>
+  <rect x="7" y="5" width="114" height="112" rx="26" fill="url(#gloss)"/>
+
+  <!-- back bubble (previous chat) -->
+  <g filter="url(#softShadow)">
+    <rect x="62" y="27" width="48" height="35" rx="12" fill="url(#bubbleBack)"/>
+    <rect x="62" y="27" width="48" height="35" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="82" cy="44.5" r="2.6" fill="#9ff5ea"/>
+    <circle cx="91.5" cy="44.5" r="2.6" fill="#9ff5ea"/>
+  </g>
+
+  <!-- front bubble (this chat) with its tail -->
+  <g filter="url(#softShadow)">
+    <path d="M35 48h36a13 13 0 0 1 13 13v12a13 13 0 0 1-13 13H46L31 99V86a13 13 0 0 1-11-12.9V61a13 13 0 0 1 13-13Z"
+          fill="url(#bubbleFront)"/>
+    <path d="M35 48h36a13 13 0 0 1 13 13v12a13 13 0 0 1-13 13H46L31 99V86a13 13 0 0 1-11-12.9V61a13 13 0 0 1 13-13Z"
+          fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.4"/>
+    <!-- handoff arrow -->
+    <path d="M32 67h27" stroke="#0c7d74" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M54 58.5 65 67l-11 8.5" stroke="#0c7d74" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- bevel light along the top edge -->
+  <path d="M33 7h62a24 24 0 0 1 22 15" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
